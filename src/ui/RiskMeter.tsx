@@ -78,9 +78,10 @@ interface Props {
   risk: BustRisk | null;
   status: PlayerStatus;
   notice: Notice | null;
+  onAnalyze: () => void;
 }
 
-export function RiskMeter({ risk, status, notice }: Props) {
+export function RiskMeter({ onAnalyze, risk, status, notice }: Props) {
   const p = risk?.probability ?? 0;
   const level = riskLevel(p);
 
@@ -163,6 +164,12 @@ export function RiskMeter({ risk, status, notice }: Props) {
               How is this calculated?
             </summary>
             <Calculation risk={risk} />
+            <button
+              className="text-mustard mt-2 font-bold underline underline-offset-4"
+              onClick={onAnalyze}
+            >
+              Replay this game in the Analyzer
+            </button>
           </details>
         </>
       ) : (

@@ -1,7 +1,7 @@
-export function Logo({ large }: { large?: boolean }) {
+export function Logo({ large, as: Tag = 'h1' }: { large?: boolean; as?: 'h1' | 'span' }) {
   return (
-    <h1
-      className={`font-display leading-[0.85] ${large ? 'text-6xl sm:text-8xl' : 'text-xl sm:text-2xl'}`}
+    <Tag
+      className={`font-display inline-block leading-[0.85] ${large ? 'text-6xl sm:text-8xl' : 'text-xl sm:text-2xl'}`}
     >
       <span
         className={`text-tomato [-webkit-text-stroke-color:var(--color-ink)] [paint-order:stroke_fill] ${
@@ -17,9 +17,9 @@ export function Logo({ large }: { large?: boolean }) {
           large ? 'mt-3 px-3 py-2 text-3xl sm:text-4xl' : 'px-1.5 py-1 text-[0.6em]'
         }`}
       >
-        Risk Lab
+        Probability Lab
       </span>
-    </h1>
+    </Tag>
   );
 }
 

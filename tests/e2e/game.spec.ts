@@ -5,7 +5,7 @@ const button = (page: Page, name: string | RegExp) => page.getByRole('button', {
 /** Fake timers let whole games run in seconds. The seed fixes the shuffle. */
 async function start(page: Page, seed = 7, opponents = 3) {
   await page.clock.install();
-  await page.goto(`/?seed=${seed}`);
+  await page.goto(`/?seed=${seed}#/play`);
   await page.getByLabel('Your name').fill('Ben');
   await page.locator('form').getByText(String(opponents), { exact: true }).click();
   await button(page, 'Deal me in').click();
@@ -34,7 +34,7 @@ async function runUntil(page: Page, stop: Stop, onTurn: 'hit' | 'stay' = 'stay')
 }
 
 test('setup offers 1 to 5 opponents, defaults to 3, and explains the rules', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/play');
   await expect(
     page.getByRole('group', { name: 'Computer opponents' }).getByRole('radio'),
   ).toHaveCount(5);
@@ -46,7 +46,7 @@ test('setup offers 1 to 5 opponents, defaults to 3, and explains the rules', asy
 });
 
 test('typing H or S in the name field does not trigger the game', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/play');
   await page.getByLabel('Your name').pressSequentially('Shash');
   await expect(page.getByLabel('Your name')).toHaveValue('Shash');
 });

@@ -21,6 +21,10 @@
 }
 
 @layer base {
+  html {
+    /* Keeps focused controls clear of the sticky bars on small screens. */
+    @apply scroll-pt-16 max-lg:scroll-pb-24;
+  }
   body {
     @apply bg-table text-ink min-h-dvh font-sans antialiased;
     /* Screen-printed sunburst with a halftone dot over it. */

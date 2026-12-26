@@ -2,7 +2,6 @@ import { DIFFICULTY_BLURBS, type Difficulty } from '../ai/opponents';
 import type { Card } from '../engine/cards';
 import { CardBack, CardFace } from './cards/CardFace';
 import { Choice } from './Choice';
-import { Disclaimer, Logo } from './Logo';
 import type { Settings } from './settings';
 
 const FAN: Card[] = [
@@ -22,12 +21,12 @@ interface Props {
 
 export function SetupScreen({ settings, onChange, onStart, onRules }: Props) {
   return (
-    <main className="mx-auto grid min-h-dvh max-w-6xl content-center items-center gap-8 px-4 py-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+    <div className="mx-auto grid max-w-6xl content-center items-center gap-8 px-4 py-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
       <div>
-        <Logo large />
+        <h1 className="font-display text-4xl leading-none sm:text-6xl">Watch the odds in play</h1>
         <p className="mt-5 max-w-md text-lg leading-snug font-medium">
-          Flip cards, dodge duplicates, and watch your exact odds of busting shift with every card
-          on the table.
+          Play a round against simulated opponents. The exact bust probability updates with every
+          card, and you can replay the whole game in the Analyzer afterwards.
         </p>
         <div className="mt-8 flex h-40 items-end pl-3 sm:h-56" aria-hidden>
           {FAN.map((card, i) => (
@@ -94,8 +93,7 @@ export function SetupScreen({ settings, onChange, onStart, onRules }: Props) {
             Rules
           </button>
         </div>
-        <Disclaimer />
       </form>
-    </main>
+    </div>
   );
 }

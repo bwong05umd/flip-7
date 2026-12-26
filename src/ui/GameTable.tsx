@@ -12,6 +12,7 @@ import { HumanHand } from './HumanHand';
 import { Disclaimer, Logo } from './Logo';
 import { OpponentSeat } from './OpponentSeat';
 import { RiskMeter } from './RiskMeter';
+import { hrefOf } from './shell/route';
 import { RoundDialog } from './RoundDialog';
 
 /** Time to take in the final card before the scoreboard covers the table. */
@@ -47,6 +48,7 @@ interface Props {
   onSettings: () => void;
   onPlayAgain: () => void;
   onNewGame: () => void;
+  onAnalyze: () => void;
 }
 
 export function GameTable({
@@ -57,6 +59,7 @@ export function GameTable({
   onSettings,
   onPlayAgain,
   onNewGame,
+  onAnalyze,
 }: Props) {
   const { game, opponents, history, risk, notice } = session;
   const [showHistory, setShowHistory] = useState(() => window.innerWidth >= 1440);
@@ -105,7 +108,9 @@ export function GameTable({
       <div className="mx-auto flex min-h-dvh w-full max-w-7xl min-w-0 flex-col gap-3 px-3 pt-3 sm:gap-4 sm:px-5 lg:pb-4">
         <header className="flex items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-x-4">
-            <Logo />
+            <a href={hrefOf('home')} aria-label="Home">
+              <Logo />
+            </a>
             <p className="text-lg font-bold" data-testid="round">
               Round {game.round}
             </p>
@@ -156,7 +161,7 @@ export function GameTable({
           <div className="grid gap-3 sm:gap-4 lg:grid-cols-[1.55fr_1fr]">
             <HumanHand player={human} isTurn={seat === HUMAN} isDealer={game.dealer === HUMAN} />
             <div className="bg-table/95 sticky bottom-0 z-20 -mx-3 flex flex-col gap-2.5 px-3 pt-1 pb-3 sm:-mx-5 sm:px-5 lg:static lg:mx-0 lg:bg-transparent lg:p-0">
-              <RiskMeter risk={risk} status={human.status} notice={notice} />
+              <RiskMeter onAnalyze={onAnalyze} risk={risk} status={human.status} notice={notice} />
               {targeting ? (
                 <div
                   className="panel p-3"

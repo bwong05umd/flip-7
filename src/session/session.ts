@@ -9,7 +9,7 @@ import {
 import { applyMove, createGame, getPending } from '../engine/game';
 import { toPublicView } from '../engine/publicView';
 import { nextRandom, shuffle } from '../engine/rng';
-import type { GameState, Move } from '../engine/state';
+import type { GameEvent, GameState, Move } from '../engine/state';
 import { bustRisk, type BustRisk } from '../probability/bust';
 import {
   buildNotice,
@@ -44,6 +44,8 @@ export interface Session {
   readonly notice: Notice | null;
   /** Oldest first. */
   readonly history: readonly HistoryEntry[];
+  /** Every public event so far, for replaying the game in the Analyzer. */
+  readonly events: readonly GameEvent[];
 }
 
 export const MAX_OPPONENTS = 5;
@@ -73,6 +75,7 @@ export function createSession(config: GameConfig, seed: number): Session {
       risk: null,
       notice: null,
       history: [],
+      events: [],
     },
     game,
   );
@@ -93,6 +96,7 @@ function record(session: Session, game: GameState): Session {
     game,
     risk,
     notice: buildNotice(game.version, game.events, names, before, risk) ?? session.notice,
+    events: [...session.events, ...game.events],
     history: [...session.history, ...entries].slice(-HISTORY_LIMIT),
   };
 }

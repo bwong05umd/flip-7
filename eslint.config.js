@@ -15,15 +15,16 @@ export default tseslint.config(
   },
   { files: ['**/*.{js,mjs}'], languageOptions: { globals: globals.node } },
   {
-    // The probability engine and the AI may only ever see public information.
-    files: ['src/probability/**', 'src/ai/**'],
+    // Everything that calculates odds or makes decisions may only ever see public information.
+    files: ['src/probability/**', 'src/ai/**', 'src/analysis/**', 'src/experiment/**'],
     rules: {
       'no-restricted-imports': [
         'error',
         {
           patterns: [
             {
-              group: ['**/engine/game*', '**/engine/state*'],
+              regex: 'engine/(game|state)$',
+              importNames: ['GameState', 'applyMove', 'createGame'],
               message: 'GameState contains the hidden deck order. Use engine/publicView instead.',
             },
           ],
