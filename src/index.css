@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@import '@fontsource/bowlby-one';
+@import '@fontsource-variable/familjen-grotesk';
+
+@theme {
+  --font-display: 'Bowlby One', 'Arial Black', sans-serif;
+  --font-sans: 'Familjen Grotesk Variable', 'Trebuchet MS', sans-serif;
+  --color-ink: #17223b;
+  --color-ink-soft: #46516b;
+  --color-table: #83cbd2;
+  --color-table-deep: #69b8c1;
+  --color-paper: #fffdf6;
+  --color-tomato: #e8432e;
+  --color-mustard: #ffc53a;
+  --color-risk-low: #4ade8b;
+  --color-risk-medium: #ffd84a;
+  --color-risk-high: #ff9b3d;
+  --color-risk-extreme: #ff6a57;
+  --shadow-print: 4px 4px 0 var(--color-ink);
+  --shadow-print-sm: 2px 2px 0 var(--color-ink);
+}
+
+@layer base {
+  body {
+    @apply bg-table text-ink min-h-dvh font-sans antialiased;
+    /* Screen-printed sunburst with a halftone dot over it. */
+    background-image:
+      radial-gradient(rgb(23 34 59 / 0.09) 1px, transparent 1.4px),
+      repeating-conic-gradient(
+        from 0deg at 50% 38%,
+        var(--color-table) 0deg 9deg,
+        var(--color-table-deep) 9deg 18deg
+      );
+    background-size:
+      7px 7px,
+      100% 100%;
+    background-attachment: fixed;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-paper);
+  }
+  dialog::backdrop {
+    background: rgb(23 34 59 / 0.55);
+  }
+}
+
+@utility panel {
+  @apply border-ink bg-paper shadow-print rounded-2xl border-3;
+}
+
+@utility btn {
+  @apply border-ink bg-paper shadow-print-sm rounded-xl border-3 px-4 py-2 font-bold transition-transform duration-100 not-disabled:hover:-translate-y-0.5 not-disabled:active:translate-x-0.5 not-disabled:active:translate-y-0.5 not-disabled:active:shadow-none disabled:opacity-45;
+}
+
+@utility card-3d {
+  transform-style: preserve-3d;
+}
+
+@utility backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
